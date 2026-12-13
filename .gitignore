@@ -1,0 +1,17 @@
+# Dependencies and build artifacts
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+serviceAccountKey.json.json
+**/serviceAccountKey.json
+*.pem
+*.key
+
+# Logs
+*.log
