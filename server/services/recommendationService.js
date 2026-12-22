@@ -15,15 +15,18 @@ class RecommendationService {
             let type = 'HOLD';
             let score = 50; // 0-100 Risk Score (Higher = Riskier)
             let reasoning = 'Market is stable.';
+            const evidence = [{ label: 'Daily move', value: `${percentChange.toFixed(2)}%`, tone: 'neutral' }];
 
             if (percentChange <= -2) {
                 type = 'BUY';
                 score = 30; // Low risk, buying the dip
                 reasoning = 'Price has dropped significantly. Good entry point.';
+                evidence.push({ label: 'Signal', value: 'Pullback entry', tone: 'positive' });
             } else if (percentChange >= 2) {
                 type = 'SELL';
                 score = 70; // High price, take profit
                 reasoning = 'Price has surged. Consider taking profits.';
+                evidence.push({ label: 'Signal', value: 'Profit-taking zone', tone: 'negative' });
             }
 
             return {
@@ -32,6 +35,8 @@ class RecommendationService {
                 recommendation: type,
                 riskScore: score,
                 reasoning,
+                evidence,
+                confidence: Math.min(90, Math.max(55, Math.round(55 + Math.abs(percentChange) * 8))),
                 timestamp: new Date().toISOString()
             };
         } catch (error) {

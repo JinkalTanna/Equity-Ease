@@ -19,6 +19,7 @@ app.use('/api/portfolio', require('./routes/portfolioRoutes'));
 app.use('/api/market', require('./routes/marketRoutes'));
 app.use('/api', require('./routes/alertRoutes')); // mounts /api/watchlist and /api/alerts
 app.use('/api/recommendations', require('./routes/recommendationRoutes'));
+app.use('/api/chat', require('./routes/chatRoutes'));
 
 // Background Jobs
 const cron = require('node-cron');
@@ -48,7 +49,9 @@ const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
     cron.schedule('*/5 * * * *', () => {
-        alertService.checkAlerts();
+        alertService.checkAlerts().catch((error) => {
+            console.error('Alert check failed:', error.message);
+        });
     });
 
     app.listen(PORT, () => {

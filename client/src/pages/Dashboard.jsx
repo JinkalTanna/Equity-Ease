@@ -366,7 +366,10 @@ const Dashboard = () => {
                                 </div>
                                 <p className="text-2xl font-bold text-gray-900 dark:text-white mb-1">${rec.currentPrice}</p>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{rec.reasoning}</p>
-                                <p className="text-xs text-gray-400">Risk Score: {rec.riskScore}/100</p>
+                                <p className="text-xs text-gray-400">Risk: {rec.riskScore}/100 · Confidence: {rec.confidence}%</p>
+                                <div className="mt-2 flex flex-wrap gap-1">
+                                    {rec.evidence?.map((item) => <span key={item.label} className="rounded bg-blue-50 px-2 py-1 text-[10px] text-blue-700 dark:bg-blue-950 dark:text-blue-200">{item.label}: {item.value}</span>)}
+                                </div>
                             </div>
                         ))}
                     </div>

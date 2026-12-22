@@ -11,6 +11,8 @@ import Portfolio from './pages/Portfolio';
 import Watchlist from './pages/Watchlist';
 import Analysis from './pages/Analysis';
 import Transactions from './pages/Transactions';
+import Insights from './pages/Insights';
+import PortfolioAssistant from './components/PortfolioAssistant';
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useAuth();
@@ -26,6 +28,7 @@ function App() {
                 <Router>
                     <div className="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-200">
                         <Navbar />
+                        <PortfolioAssistant />
                         <Routes>
                             <Route path="/" element={<Home />} />
                             <Route path="/login" element={<Login />} />
@@ -70,6 +73,7 @@ function App() {
                                     </ProtectedRoute>
                                 }
                             />
+                            <Route path="/insights" element={<ProtectedRoute><Insights /></ProtectedRoute>} />
                         </Routes>
                     </div>
                 </Router>

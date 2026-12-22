@@ -55,6 +55,7 @@ const Navbar = () => {
                                 <NavLink to="/transactions" className={navStyle}>Transactions</NavLink>
                                 <NavLink to="/watchlist" className={navStyle}>Watchlist</NavLink>
                                 <NavLink to="/analysis" className={navStyle}>Analysis</NavLink>
+                                <NavLink to="/insights" className={navStyle}>Insights</NavLink>
 
                                 <div className="ml-3 flex items-center">
                                     <span className="mr-4 text-sm font-medium text-gray-700 dark:text-gray-200">
@@ -105,6 +106,7 @@ const Navbar = () => {
                                 <NavLink to="/portfolio" className="block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800">Portfolio</NavLink>
                                 <NavLink to="/transactions" className="block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800">Transactions</NavLink>
                                 <NavLink to="/analysis" className="block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800">Analysis</NavLink>
+                                <NavLink to="/insights" className="block px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800">Insights</NavLink>
                                 <button onClick={handleLogout} className="w-full text-left px-3 py-2 text-red-600 hover:bg-gray-100 dark:hover:bg-gray-800">
                                     Logout
                                 </button>

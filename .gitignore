@@ -12,6 +12,7 @@ serviceAccountKey.json.json
 **/serviceAccountKey.json
 *.pem
 *.key
+server/.env*
 
 # Logs
 *.log

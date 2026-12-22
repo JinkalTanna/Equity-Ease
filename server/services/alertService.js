@@ -83,13 +83,16 @@ class AlertService {
     }
 
     // Create Alert
-    async createAlert(userId, symbol, targetPrice, condition) {
-        // condition: 'ABOVE' or 'BELOW'
+    async createAlert(userId, symbol, targetPrice, condition, alertType = 'PRICE') {
+        if (!['PRICE', 'DAILY_MOVE'].includes(alertType)) throw new Error('Invalid alert type');
+        if (!['ABOVE', 'BELOW'].includes(condition)) throw new Error('Invalid alert condition');
+        if (!Number(targetPrice) || Number(targetPrice) <= 0) throw new Error('Target must be greater than zero');
         const alert = {
             userId,
             symbol: symbol.toUpperCase(),
             targetPrice: Number(targetPrice),
             condition,
+            alertType,
             isActive: true,
             createdAt: new Date().toISOString()
         };
@@ -123,8 +126,9 @@ class AlertService {
                 const currentPrice = stockData.price;
 
                 let triggered = false;
-                if (alert.condition === 'ABOVE' && currentPrice >= alert.targetPrice) triggered = true;
-                if (alert.condition === 'BELOW' && currentPrice <= alert.targetPrice) triggered = true;
+                const observedValue = alert.alertType === 'DAILY_MOVE' ? Math.abs(stockData.percentChange) : currentPrice;
+                if (alert.condition === 'ABOVE' && observedValue >= alert.targetPrice) triggered = true;
+                if (alert.condition === 'BELOW' && observedValue <= alert.targetPrice) triggered = true;
 
                 if (triggered) {
                     console.log(`ALERT TRIGGERED: ${alert.symbol} is ${alert.condition} ${alert.targetPrice} (Current: ${currentPrice})`);

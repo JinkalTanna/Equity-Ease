@@ -1,4 +1,5 @@
 const portfolioService = require('../services/portfolioService');
+const insightService = require('../services/insightService');
 
 // @desc    Get user portfolios
 // @route   GET /api/portfolio
@@ -97,11 +98,20 @@ const getTransactions = async (req, res) => {
     }
 };
 
+const getInsights = async (req, res) => {
+    try {
+        res.json(await insightService.getInsights(req.user.id));
+    } catch (error) {
+        res.status(500).json({ message: 'Unable to calculate portfolio insights' });
+    }
+};
+
 module.exports = {
     getPortfolios,
     createPortfolio,
     getPortfolioById,
     addStock,
     removeStock,
-    getTransactions
+    getTransactions,
+    getInsights
 };

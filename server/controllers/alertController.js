@@ -59,8 +59,8 @@ const getAlerts = async (req, res) => {
 // @access  Private
 const createAlert = async (req, res) => {
     try {
-        const { symbol, targetPrice, condition } = req.body;
-        const result = await alertService.createAlert(req.user.id, symbol, targetPrice, condition);
+        const { symbol, targetPrice, condition, alertType } = req.body;
+        const result = await alertService.createAlert(req.user.id, symbol, targetPrice, condition, alertType);
         res.status(201).json(result);
     } catch (error) {
         res.status(500).json({ message: error.message });

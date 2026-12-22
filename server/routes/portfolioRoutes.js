@@ -6,7 +6,8 @@ const {
     getPortfolioById,
     addStock,
     removeStock,
-    getTransactions
+    getTransactions,
+    getInsights
 } = require('../controllers/portfolioController');
 const { protect } = require('../middleware/authMiddleware');
 
@@ -15,6 +16,7 @@ router.route('/')
     .post(protect, createPortfolio);
 
 router.get('/transactions', protect, getTransactions);
+router.get('/insights', protect, getInsights);
 
 router.route('/:id')
     .get(protect, getPortfolioById);
