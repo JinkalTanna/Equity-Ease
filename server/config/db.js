@@ -5,9 +5,20 @@ const { cert, getApps, initializeApp } = require('firebase-admin/app');
 const { getFirestore } = require("firebase-admin/firestore");
 
 const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+const firebaseEnvironment = {
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+  privateKey: process.env.FIREBASE_PRIVATE_KEY,
+};
 let credential;
 
-if (serviceAccountPath) {
+if (firebaseEnvironment.projectId && firebaseEnvironment.clientEmail && firebaseEnvironment.privateKey) {
+  credential = cert({
+    projectId: firebaseEnvironment.projectId,
+    clientEmail: firebaseEnvironment.clientEmail,
+    privateKey: firebaseEnvironment.privateKey.replace(/\\n/g, '\n'),
+  });
+} else if (serviceAccountPath) {
   if (!fs.existsSync(serviceAccountPath)) {
     throw new Error(`Firebase service-account file was not found: ${serviceAccountPath}`);
   }
@@ -18,12 +29,6 @@ if (serviceAccountPath) {
   if (missingVariables.length > 0) {
     throw new Error(`Missing Firebase configuration: ${missingVariables.join(', ')}`);
   }
-
-  credential = cert({
-    projectId: process.env.FIREBASE_PROJECT_ID,
-    clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-    privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
-  });
 }
 
 if (getApps().length === 0) {
